@@ -31,7 +31,7 @@ return {
 			-- never download those servers (and never error on them).
 			local tools_by_ft = {
 				agentscript = { "agentscript-lsp" },
-				apex = { "prettier" },
+				apex = { "apex-language-server", "prettier" },
 				css = { "prettierd" },
 				dockerfile = { "dockerfile-language-server" },
 				go = { "gopls", "golangci-lint-langserver" },
@@ -128,7 +128,9 @@ return {
 				capabilities = require("blink.cmp").get_lsp_capabilities(),
 			})
 
-			-- Apex server setup
+			-- Apex server setup. Homebrew's openjdk@21 is keg-only (not on PATH),
+			-- and lspconfig's apex_ls runs $JAVA_HOME/bin/java when set.
+			vim.env.JAVA_HOME = vim.env.JAVA_HOME or "/opt/homebrew/opt/openjdk@21"
 			vim.lsp.config("apex_ls", {
 				apex_jar_path = vim.fn.stdpath("data") .. "/mason/share/apex-language-server/apex-jorje-lsp.jar",
 				apex_enable_semantic_errors = false, -- Whether to allow Apex Language Server to surface semantic errors
